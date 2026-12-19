@@ -12,7 +12,6 @@
 
 import hashlib
 import json
-import os
 import random
 import re
 import sys
@@ -25,17 +24,10 @@ from config import (
     QUESTIONS_PATH,
     QUESTIONS_SAMPLE_PATH,
     RANDOM_SEED,
-    RAW_DIR,
     SAMPLE_SIZE,
 )
 
-# Кэш Hugging Face кладём внутрь проекта (data/raw), а не в профиль пользователя.
-# Переменную нужно выставить ДО импорта datasets — библиотека читает её при импорте.
-os.environ.setdefault("HF_HOME", str(RAW_DIR / "hf_home"))
-# На Windows без режима разработчика нет симлинков — HF об этом предупреждает.
-# Кэш всё равно работает, просто копирует файлы, поэтому предупреждение глушим.
-os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
-
+# datasets импортируем после config: тот выставляет путь к кэшу Hugging Face.
 from datasets import DownloadConfig, load_dataset  # noqa: E402
 
 # Консоль Windows по умолчанию может быть не в UTF-8 — русский текст ломается.

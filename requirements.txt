@@ -1,7 +1,13 @@
+# PyTorch со сборкой под CUDA 12.8 (видеокарты NVIDIA). Обычный PyPI на Windows
+# отдаёт только CPU-сборку, поэтому добавляем индекс PyTorch. Без видеокарты
+# эта сборка тоже работает — просто на процессоре.
+--extra-index-url https://download.pytorch.org/whl/cu128
+
 # Шаг 1: загрузка и подготовка данных.
-# datasets — официальная библиотека Hugging Face для скачивания датасетов
-# (сама подтягивает pandas, pyarrow, numpy, tqdm и huggingface_hub).
-datasets>=3.0,<5.0
+# datasets — библиотека Hugging Face для скачивания датасетов
+# (подтягивает pandas, pyarrow, numpy, tqdm и huggingface_hub).
+# Версия 5.x нужна для совместимости с huggingface_hub 2.x, который требует transformers 5.
+datasets>=5.0,<6.0
 
 # Шаг 2: поиск BM25.
 # scipy — разреженные матрицы: BM25 считаем матричным умножением.
@@ -10,3 +16,8 @@ scipy>=1.11
 snowballstemmer>=2.2
 # pymorphy3 — морфологический анализатор русского: приводит слово к начальной форме.
 pymorphy3>=2.0
+
+# Шаг 3: плотный поиск на эмбеддингах.
+torch>=2.5
+# sentence-transformers — удобная обёртка над transformers для моделей-энкодеров.
+sentence-transformers>=5.0,<7.0
