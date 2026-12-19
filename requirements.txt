@@ -1,4 +1,12 @@
 # Шаг 1: загрузка и подготовка данных.
 # datasets — официальная библиотека Hugging Face для скачивания датасетов
-# (сама подтягивает pandas, pyarrow, tqdm и huggingface_hub).
+# (сама подтягивает pandas, pyarrow, numpy, tqdm и huggingface_hub).
 datasets>=3.0,<5.0
+
+# Шаг 2: поиск BM25.
+# scipy — разреженные матрицы: BM25 считаем матричным умножением.
+scipy>=1.11
+# snowballstemmer — стемминг (обрезка окончаний), чистый Python, без компиляции.
+snowballstemmer>=2.2
+# pymorphy3 — морфологический анализатор русского: приводит слово к начальной форме.
+pymorphy3>=2.0
