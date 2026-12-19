@@ -226,3 +226,5 @@ __marimo__/
 # Данные не храним в git: они воспроизводятся скриптом src/prepare_data.py
 data/raw/
 data/processed/
+# Логи ежедневного запуска (scripts/daily_rag.ps1)
+logs/

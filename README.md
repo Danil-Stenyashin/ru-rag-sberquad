@@ -119,3 +119,18 @@ python src\evaluate_rag.py --context gold  # только правильный �
 
 F1 заметно выше EM: модель находит правильное место в тексте, но часто захватывает
 лишние слова («Британия начинает свою бурную экспансию…» вместо «Британия»).
+
+### Ежедневный добор (бесплатный лимит)
+
+Бесплатный тариф OpenRouter — около 50 запросов в сутки, поэтому выборка добирается
+порциями. Скрипт `scripts/daily_rag.ps1` запускает `evaluate_rag.py` (тот продолжает
+с места остановки) и пишет лог в `logs/`. Он ничего не коммитит.
+
+Задача в Планировщике заданий Windows — «ru-rag-sberquad daily RAG», ежедневно в 10:00;
+если компьютер был выключен, запустится при следующем включении.
+
+```powershell
+Start-ScheduledTask -TaskName "ru-rag-sberquad daily RAG"                       # запустить сейчас
+Get-ScheduledTask -TaskName "ru-rag-sberquad daily RAG" | Get-ScheduledTaskInfo  # когда был/будет запуск
+Unregister-ScheduledTask -TaskName "ru-rag-sberquad daily RAG" -Confirm:$false   # удалить задачу
+```
