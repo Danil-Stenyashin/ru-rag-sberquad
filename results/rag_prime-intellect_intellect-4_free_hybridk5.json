@@ -1,0 +1,12 @@
+{
+  "model": "prime-intellect/intellect-4:free",
+  "context": "hybrid",
+  "k": 5,
+  "n": 45,
+  "exact_match": 0.6,
+  "f1": 0.8884804701471367,
+  "gold_in_context": 1.0,
+  "no_answer_rate": 0.0,
+  "f1_when_gold_in_context": 0.8884804701471367,
+  "f1_when_gold_missing": null
+}

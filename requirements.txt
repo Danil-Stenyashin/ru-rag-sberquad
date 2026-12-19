@@ -21,3 +21,9 @@ pymorphy3>=2.0
 torch>=2.5
 # sentence-transformers — удобная обёртка над transformers для моделей-энкодеров.
 sentence-transformers>=5.0,<7.0
+
+# Шаг 4: генерация ответов LLM через OpenRouter.
+# openai — официальный клиент формата Chat Completions; OpenRouter его понимает.
+openai>=1.40
+# python-dotenv — читает ключ из файла .env, чтобы не хранить его в коде.
+python-dotenv>=1.0

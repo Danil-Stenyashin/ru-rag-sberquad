@@ -31,5 +31,13 @@ QUESTIONS_SAMPLE_PATH = PROCESSED_DIR / "questions_sample.jsonl"  # малень
 
 RESULTS_DIR = PROJECT_ROOT / "results"  # метрики экспериментов (храним в git)
 
+PREDICTIONS_DIR = RESULTS_DIR / "predictions"  # ответы LLM по каждому вопросу
+
+# LLM через OpenRouter. Ключ и модель читаются из файла .env в корне проекта
+# (он в .gitignore — секреты в git не попадают). Образец — .env.example.
+OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
+DEFAULT_LLM_MODEL = "prime-intellect/intellect-4:free"
+ENV_PATH = PROJECT_ROOT / ".env"
+
 SAMPLE_SIZE = 300  # столько вопросов удобно гонять через LLM при отладке
 RANDOM_SEED = 42   # фиксируем, чтобы выборка была одинаковой при каждом запуске
