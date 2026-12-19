@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- ru-rag-sberquad ---
+# Данные не храним в git: они воспроизводятся скриптом src/prepare_data.py
+data/raw/
+data/processed/

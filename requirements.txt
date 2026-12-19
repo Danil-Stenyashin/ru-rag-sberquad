@@ -1,0 +1,4 @@
+# Шаг 1: загрузка и подготовка данных.
+# datasets — официальная библиотека Hugging Face для скачивания датасетов
+# (сама подтягивает pandas, pyarrow, tqdm и huggingface_hub).
+datasets>=3.0,<5.0
